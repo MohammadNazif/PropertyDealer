@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/properties/", label: "Properties" },
   { href: "/bareilly/", label: "Localities" },
   { href: "/bda-schemes/", label: "BDA Schemes" },
-  { href: "/circle-rates-bareilly/", label: "Circle Rates" },
-  { href: "/news/", label: "News" },
+  {
+    href: "/services/property-verification-bareilly/",
+    label: "Verify Property",
+    premium: true,
+  },
+  { href: "/blog/", label: "Blog" },
   { href: "/contact/", label: "Contact", highlight: true },
 ];
 
@@ -50,14 +54,19 @@ export function SiteHeader() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`rounded-full px-3 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                       isActive
                         ? "bg-[#181a14] font-semibold text-white"
-                        : link.highlight
-                          ? "border border-stone-300 bg-[#f2f1ea] font-semibold text-[#141610] hover:border-[#141610] hover:bg-[#d9f25c]"
-                          : "text-[#141610]/80 hover:bg-[#f2f1ea] hover:text-[#141610]"
+                        : link.premium
+                          ? "border border-[#141610]/20 bg-[#eefc7a]/70 font-bold text-[#141610] hover:bg-[#d9f25c]"
+                          : link.highlight
+                            ? "border border-stone-300 bg-[#f2f1ea] font-semibold text-[#141610] hover:border-[#141610] hover:bg-[#d9f25c]"
+                            : "text-[#141610]/80 hover:bg-[#f2f1ea] hover:text-[#141610]"
                     }`}
                   >
+                    {link.premium && (
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#141610]" />
+                    )}
                     {link.label}
                   </Link>
                 );

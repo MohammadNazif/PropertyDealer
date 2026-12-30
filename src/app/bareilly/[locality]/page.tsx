@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MapPin, X } from "lucide-react";
+import { ArrowUpRight, Check, MapPin, ShieldCheck, X } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { ListingCard } from "@/components/ListingCard";
@@ -29,8 +29,8 @@ export async function generateMetadata({
   if (!locality) return {};
 
   return {
-    title: `Property in ${locality.name}, Bareilly – Prices, Guide & Listings`,
-    description: `${locality.name}, Bareilly real estate guide: ${locality.price2Bhk} 2 BHK, ${locality.pricePlot} plots, connectivity, schools, pros & cons.`,
+    title: `Buying in ${locality.name}, Bareilly – Prices, Block Feel & Guide`,
+    description: `${locality.name}, Bareilly neighbourhood guide: ${locality.price2Bhk} 2 BHK, ${locality.pricePlot} plots, schools, planned developments, pros & cons.`,
     alternates: { canonical: `/bareilly/${locality.slug}/` },
   };
 }
@@ -67,125 +67,143 @@ export default async function LocalityPage({
       )}
 
       {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
-        <Link href="/" className="hover:text-teal-700">
+      <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
+        <Link href="/" className="hover:text-[#141610] hover:underline">
           Home
         </Link>{" "}
         /{" "}
-        <Link href="/bareilly/" className="hover:text-teal-700">
+        <Link href="/bareilly/" className="hover:text-[#141610] hover:underline">
           Bareilly
         </Link>{" "}
-        / <span className="font-medium text-slate-800">{locality.name}</span>
+        / <span className="font-semibold text-[#141610]">{locality.name}</span>
       </nav>
 
-      <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_360px]">
-        {/* Main Locality Content (10-part template) */}
-        <article className="space-y-8">
-          <header>
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 font-semibold text-teal-800">
-                <MapPin className="h-3.5 w-3.5" /> Bareilly, Uttar Pradesh
-              </span>
-              <span>Last updated: {locality.lastUpdated}</span>
-            </div>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Property in {locality.name}, Bareilly: Prices, Lifestyle &amp;
-              Buyer Guide
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-700">
-              {locality.summary}
-            </p>
-          </header>
+      {/* Hero Header + Quick Neighbourhood Snapshot (Matheson-inspired + Spaciaz theme) */}
+      <header className="mt-4 rounded-3xl border border-stone-200 bg-[#f2f1ea] p-6 sm:p-10">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#d9f25c] px-3 py-1 font-bold text-[#141610]">
+            <MapPin className="h-3.5 w-3.5" /> Bareilly Neighbourhood Guide
+          </span>
+          <span className="rounded-full bg-white px-3 py-1 font-medium text-stone-600">
+            Last updated: {locality.lastUpdated}
+          </span>
+        </div>
 
-          {/* 2. Current Property Prices Table */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-900">
-              Current Property Prices in {locality.name}
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Indicative asking ranges based on observable Bareilly listings and
-              local market checks ({locality.lastUpdated}). Excludes stamp duty
-              and registration.
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#141610] sm:text-5xl">
+          Buying in {locality.name}, Bareilly
+        </h1>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-stone-700">
+          {locality.summary}
+        </p>
+
+        {/* Quick Snapshot Strip */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-stone-200 bg-white p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Avg Rate / sq ft
             </p>
-            <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <p className="mt-1 text-lg font-extrabold tabular-nums text-[#141610]">
+              {locality.pricePerSqft}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              2 BHK Indicative
+            </p>
+            <p className="mt-1 text-lg font-extrabold tabular-nums text-[#141610]">
+              {locality.price2Bhk}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              3 BHK Indicative
+            </p>
+            <p className="mt-1 text-lg font-extrabold tabular-nums text-[#141610]">
+              {locality.price3Bhk}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Residential Plots
+            </p>
+            <p className="mt-1 text-lg font-extrabold tabular-nums text-[#141610]">
+              {locality.pricePlot}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_360px]">
+        {/* Main Neighbourhood Content */}
+        <article className="space-y-10">
+          {/* 1. Get a feel for the block (Pros, Cons, Who Should Buy + Price Table) */}
+          <section className="space-y-5">
+            <div>
+              <h2 className="text-2xl font-bold text-[#141610]">
+                Get a feel for the block
+              </h2>
+              <p className="mt-1 text-sm text-stone-600">
+                Who {locality.name} fits best, current property price ranges, and
+                honest trade-offs.
+              </p>
+            </div>
+
+            <Card className="bg-[#faf9f5] p-5">
+              <h3 className="text-sm font-bold text-[#141610]">
+                Who Should Buy Here?
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-stone-700">
+                {locality.whoShouldBuy}
+              </p>
+            </Card>
+
+            <div className="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
+                <thead className="border-b border-stone-200 bg-[#f2f1ea] text-xs uppercase text-stone-600">
                   <tr>
-                    <th className="px-4 py-3">Property Type</th>
-                    <th className="px-4 py-3">Indicative Price Range</th>
+                    <th className="px-5 py-3.5">Property Type</th>
+                    <th className="px-5 py-3.5">Indicative Price Range</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 tabular-nums">
+                <tbody className="divide-y divide-stone-100 tabular-nums">
                   <tr>
-                    <td className="px-4 py-3 font-medium">2 BHK Flat / Floor</td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-5 py-3.5 font-medium">2 BHK Flat / Floor</td>
+                    <td className="px-5 py-3.5 font-bold text-[#141610]">
                       {locality.price2Bhk}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 font-medium">3 BHK Flat / Floor</td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-5 py-3.5 font-medium">3 BHK Flat / Floor</td>
+                    <td className="px-5 py-3.5 font-bold text-[#141610]">
                       {locality.price3Bhk}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 font-medium">Independent House</td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-5 py-3.5 font-medium">Independent House</td>
+                    <td className="px-5 py-3.5 font-bold text-[#141610]">
                       {locality.priceHouse}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 font-medium">Residential Plot</td>
-                    <td className="px-4 py-3 font-semibold text-slate-900">
+                    <td className="px-5 py-3.5 font-medium">Residential Plot</td>
+                    <td className="px-5 py-3.5 font-bold text-[#141610]">
                       {locality.pricePlot}
                     </td>
                   </tr>
-                  <tr className="bg-teal-50/40">
-                    <td className="px-4 py-3 font-medium">Average Rate / sq ft</td>
-                    <td className="px-4 py-3 font-bold text-teal-800">
+                  <tr className="bg-[#eefc7a]/45">
+                    <td className="px-5 py-3.5 font-semibold">Average Rate / sq ft</td>
+                    <td className="px-5 py-3.5 font-extrabold text-[#141610]">
                       {locality.pricePerSqft}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </section>
 
-          {/* 3. Connectivity & Infrastructure */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-900">
-              Connectivity &amp; Infrastructure
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              {locality.connectivity}
-            </p>
-            <div className="mt-4">
-              <MapFacade
-                query={`${locality.name}, Bareilly, Uttar Pradesh`}
-                label={`${locality.name}, Bareilly`}
-              />
-            </div>
-          </section>
-
-          {/* 4. Lifestyle & Amenities */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-900">
-              Schools, Hospitals &amp; Lifestyle Amenities
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              {locality.amenities}
-            </p>
-          </section>
-
-          {/* 5. Honest Pros & Cons */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-900">
-              Honest Pros &amp; Cons of {locality.name}
-            </h2>
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <Card className="border-emerald-200 bg-emerald-50/50 p-4">
-                <h3 className="text-sm font-bold text-emerald-900">Pros</h3>
-                <ul className="mt-2 space-y-2 text-sm text-emerald-950">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Card className="border-emerald-200 bg-emerald-50/50 p-5">
+                <h3 className="text-sm font-bold text-emerald-950">Pros</h3>
+                <ul className="mt-2.5 space-y-2 text-sm text-emerald-950">
                   {locality.pros.map((pro) => (
                     <li key={pro} className="flex items-start gap-2">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
@@ -194,9 +212,9 @@ export default async function LocalityPage({
                   ))}
                 </ul>
               </Card>
-              <Card className="border-amber-200 bg-amber-50/50 p-4">
-                <h3 className="text-sm font-bold text-amber-900">Cons</h3>
-                <ul className="mt-2 space-y-2 text-sm text-amber-950">
+              <Card className="border-amber-200 bg-amber-50/50 p-5">
+                <h3 className="text-sm font-bold text-amber-950">Cons</h3>
+                <ul className="mt-2.5 space-y-2 text-sm text-amber-950">
                   {locality.cons.map((con) => (
                     <li key={con} className="flex items-start gap-2">
                       <X className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
@@ -208,37 +226,64 @@ export default async function LocalityPage({
             </div>
           </section>
 
-          {/* 6 & 7. Who Should Buy & Developments */}
-          <section className="grid gap-6 sm:grid-cols-2">
-            <Card className="p-5">
-              <h2 className="text-lg font-bold text-slate-900">
-                Who Should Buy Here?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                {locality.whoShouldBuy}
+          {/* Contextual Legal Verification Strip */}
+          <Card className="flex flex-wrap items-center justify-between gap-4 bg-[#181a14] p-6 text-white">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#d9f25c]">
+                <ShieldCheck className="h-4 w-4" />
+                Independent Bareilly Legal Check • 48-Hour PDF
               </p>
-            </Card>
-            <Card className="p-5">
-              <h2 className="text-lg font-bold text-slate-900">
-                Recent &amp; Upcoming Developments
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                {locality.developments}
+              <p className="mt-1 text-sm font-semibold">
+                Buying a plot or flat in {locality.name}? Verify Title, Khatauni
+                &amp; BDA approval before paying.
               </p>
-            </Card>
+            </div>
+            <Link
+              href="/services/property-verification-bareilly/"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-[#d9f25c] px-4 py-2 text-xs font-bold text-[#141610] hover:bg-[#cde944]"
+            >
+              Book Verification (₹5,000) <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </Card>
+
+          {/* 2. Find out what is planned nearby */}
+          <section className="space-y-4">
+            <h2 className="text-2xl font-bold text-[#141610]">
+              Find out what is planned nearby
+            </h2>
+            <p className="text-sm leading-relaxed text-stone-700 sm:text-base">
+              {locality.developments}
+            </p>
+            <p className="text-sm leading-relaxed text-stone-700">
+              <strong>Connectivity:</strong> {locality.connectivity}
+            </p>
+            <MapFacade
+              query={`${locality.name}, Bareilly, Uttar Pradesh`}
+              label={`${locality.name}, Bareilly`}
+            />
           </section>
 
-          {/* 8. Matching Listings */}
+          {/* 3. Picture your everyday life here */}
+          <section>
+            <h2 className="text-2xl font-bold text-[#141610]">
+              Picture your everyday life here
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-stone-700 sm:text-base">
+              {locality.amenities}
+            </p>
+          </section>
+
+          {/* Matching Listings */}
           <section>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-slate-900">
+              <h2 className="text-2xl font-bold text-[#141610]">
                 Available Properties in {locality.name}
               </h2>
               <Link
                 href={`/buy/?locality=${locality.slug}`}
-                className="text-sm font-semibold text-teal-700 hover:underline"
+                className="inline-flex items-center gap-1 text-sm font-bold text-[#141610] hover:underline"
               >
-                Explore all →
+                Explore all <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
             {matchingListings.length > 0 ? (
@@ -248,7 +293,7 @@ export default async function LocalityPage({
                 ))}
               </div>
             ) : (
-              <Card className="mt-4 p-5 text-sm text-slate-600">
+              <Card className="mt-4 p-5 text-sm text-stone-600">
                 No active listings are currently displayed for {locality.name}.
                 Use the inquiry form to request off-market owner &amp; verified
                 agent options in {locality.name}.
@@ -256,37 +301,37 @@ export default async function LocalityPage({
             )}
           </section>
 
-          {/* 9. FAQs */}
+          {/* 4. Questions buyers ask */}
           {locality.faqs.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">
-                Frequently Asked Questions — {locality.name}
+              <h2 className="text-2xl font-bold text-[#141610]">
+                Questions buyers ask about {locality.name}
               </h2>
-              <div className="mt-3 space-y-3">
+              <div className="mt-4 space-y-3">
                 {locality.faqs.map((faq) => (
-                  <Card key={faq.question} className="p-4">
-                    <h3 className="text-sm font-bold text-slate-900">
+                  <Card key={faq.question} className="p-5">
+                    <h3 className="text-sm font-bold text-[#141610]">
                       {faq.question}
                     </h3>
-                    <p className="mt-1.5 text-sm text-slate-600">{faq.answer}</p>
+                    <p className="mt-1.5 text-sm text-stone-600">{faq.answer}</p>
                   </Card>
                 ))}
               </div>
             </section>
           )}
 
-          {/* Related Localities */}
+          {/* Nearby & Comparable Bareilly Localities */}
           {related.length > 0 && (
             <section>
-              <h2 className="text-xl font-bold text-slate-900">
-                Nearby &amp; Comparable Bareilly Localities
+              <h2 className="text-xl font-bold text-[#141610]">
+                Explore Nearby Bareilly Neighbourhoods
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {related.map((rel) => (
                   <Link
                     key={rel.slug}
                     href={`/bareilly/${rel.slug}/`}
-                    className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:border-teal-600 hover:text-teal-700"
+                    className="rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#141610] transition hover:border-[#141610] hover:bg-[#d9f25c]"
                   >
                     {rel.name} ({rel.pricePerSqft})
                   </Link>
@@ -295,8 +340,8 @@ export default async function LocalityPage({
             </section>
           )}
 
-          {/* 10. Sources */}
-          <footer className="rounded-xl border border-slate-200 bg-slate-100 p-4 text-xs text-slate-600">
+          {/* Data Sources */}
+          <footer className="rounded-2xl border border-stone-200 bg-[#f2f1ea] p-4 text-xs text-stone-600">
             <strong>Data Sources &amp; Freshness:</strong> Last updated{" "}
             {locality.lastUpdated}. Compiled from observable Bareilly asking
             listings, local field checks, BDA public notices, and UP Stamp &amp;
@@ -304,13 +349,16 @@ export default async function LocalityPage({
           </footer>
         </article>
 
-        {/* Sticky Sidebar Inquiry */}
+        {/* 5. Considering a home in [Locality]? (Sticky Sidebar Inquiry) */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <Card className="p-5">
-            <h2 className="text-lg font-bold text-slate-900">
-              Looking in {locality.name}?
+          <Card className="p-6">
+            <span className="inline-block rounded-full bg-[#d9f25c] px-3 py-0.5 text-[11px] font-bold text-[#141610]">
+              Local Bareilly Advisory
+            </span>
+            <h2 className="mt-2 text-lg font-bold text-[#141610]">
+              Considering a home in {locality.name}?
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-stone-600">
               Get verified 2/3 BHK flats, houses, or plots in {locality.name}
               with clear title &amp; RERA checks.
             </p>

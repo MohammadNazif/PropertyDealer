@@ -346,6 +346,64 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* 7.5 Premium Property Verification Spotlight */}
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl bg-[#181a14] p-7 text-white sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d9f25c] px-3.5 py-1 text-xs font-bold text-[#141610]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Premium Legal Due Diligence • 48-Hour PDF Report
+              </span>
+              <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-4xl">
+                Found a Bareilly property elsewhere? Verify its papers before
+                paying a token.
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-300">
+                Our qualified local property lawyers &amp; researchers check{" "}
+                <strong className="text-white">
+                  Title Chain, Khatauni, Encumbrance, BDA Approval, Court Cases
+                  &amp; UP RERA
+                </strong>{" "}
+                and deliver a written PDF report within 48 hours.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/services/property-verification-bareilly/"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d9f25c] px-6 py-2.5 text-sm font-bold text-[#141610] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#cde944]"
+                >
+                  Verify a Property (From ₹5,000)
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-12" />
+                </Link>
+                <span className="text-xs text-stone-400">
+                  Free initial consultation before booking
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              {[
+                { label: "Residential Flat / Plot", price: "₹5,000" },
+                { label: "Commercial Property", price: "₹7,000" },
+                { label: "Premium Legal Audit", price: "₹10,000" },
+                { label: "Report Turnaround", price: "48 Hours" },
+              ].map((box) => (
+                <div
+                  key={box.label}
+                  className="rounded-2xl border border-white/15 bg-white/[0.05] p-4"
+                >
+                  <p className="text-stone-400">{box.label}</p>
+                  <p className="mt-1 text-xl font-extrabold tabular-nums text-[#d9f25c]">
+                    {box.price}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 8. Discover News & Trends (Blog + News) */}
       <section className="border-t border-stone-200 bg-[#f2f1ea] px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">

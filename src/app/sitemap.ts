@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rent/",
     "/plots/",
     "/bda-schemes/",
+    "/services/property-verification-bareilly/",
     "/circle-rates-bareilly/",
     "/news/",
     "/blog/",

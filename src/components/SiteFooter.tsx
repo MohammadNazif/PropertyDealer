@@ -63,6 +63,14 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/services/property-verification-bareilly/"
+                  className="font-semibold text-[#141610] hover:underline"
+                >
+                  Property Verification (₹5k)
+                </Link>
+              </li>
+              <li>
                 <Link href="/bda-schemes/" className="hover:text-[#141610] hover:underline">
                   BDA Schemes Tracker
                 </Link>

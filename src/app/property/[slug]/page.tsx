@@ -160,6 +160,26 @@ export default async function ListingDetailPage({
             </ul>
           </section>
 
+          {/* Contextual Legal Verification Upsell */}
+          <Card className="flex flex-wrap items-center justify-between gap-4 border-stone-300 bg-[#f2f1ea] p-5">
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141610]">
+                <ShieldCheck className="h-4 w-4" />
+                Want 100% Legal Peace of Mind Before Paying?
+              </p>
+              <p className="mt-1 text-xs text-stone-600">
+                Get an independent 48-hour PDF report (Title Chain, Khatauni,
+                Encumbrance, BDA &amp; UP RERA) starting at ₹5,000.
+              </p>
+            </div>
+            <Link
+              href="/services/property-verification-bareilly/"
+              className="inline-flex min-h-[40px] items-center rounded-full bg-[#181a14] px-4 py-2 text-xs font-bold text-[#d9f25c] transition hover:bg-stone-800"
+            >
+              Verify This Property →
+            </Link>
+          </Card>
+
           {/* Click-to-load Map Facade */}
           <section>
             <h2 className="text-xl font-bold text-slate-900">
