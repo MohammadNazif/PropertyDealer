@@ -58,7 +58,7 @@ export function SearchBar({ initialLocality = "" }: { initialLocality?: string }
         ))}
       </div>
 
-      <div className="grid gap-2.5 sm:grid-cols-[1fr_1.2fr_auto]">
+      <div className="grid gap-2.5 md:grid-cols-[1fr_1.3fr_auto]">
         <SearchableSelect
           options={localityOptions}
           value={locality}

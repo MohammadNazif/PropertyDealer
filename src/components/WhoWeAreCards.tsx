@@ -46,10 +46,10 @@ export function WhoWeAreCards() {
   return (
     <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
       {/* CARD 01: "What we do" — Deep Olive-Black (#171b10) */}
-      <RevealOnScroll>
+      <RevealOnScroll className="h-full">
         <Link
           href="/properties/"
-          className="group relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#171b10] p-6 text-white transition-shadow duration-200 hover:shadow-md"
+          className="group relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#171b10] p-5 text-white transition-shadow duration-200 hover:shadow-md sm:min-h-[340px] sm:p-6"
         >
           <div>
             <span className="font-mono text-[11px] font-medium tracking-wider text-white/85">
@@ -76,10 +76,10 @@ export function WhoWeAreCards() {
       </RevealOnScroll>
 
       {/* CARD 02: "Our impact" — Bright Lime-Yellow (#eefc7a) */}
-      <RevealOnScroll delayMs={80}>
+      <RevealOnScroll delayMs={80} className="h-full">
         <Link
           href="/bareilly/"
-          className="group relative flex h-[340px] flex-col overflow-hidden rounded-[26px] bg-[#eefc7a] p-6 text-[#171b10] transition-shadow duration-200 hover:shadow-md"
+          className="group relative flex h-full min-h-[320px] flex-col overflow-hidden rounded-[26px] bg-[#eefc7a] p-5 text-[#171b10] transition-shadow duration-200 hover:shadow-md sm:min-h-[340px] sm:p-6"
         >
           <div className="relative z-10">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-[#171b10]">
@@ -119,10 +119,10 @@ export function WhoWeAreCards() {
       </RevealOnScroll>
 
       {/* CARD 03: "Core values" — Full-Bleed Dark Photo Overlay */}
-      <RevealOnScroll delayMs={160}>
+      <RevealOnScroll delayMs={160} className="h-full">
         <Link
           href="/circle-rates-bareilly/"
-          className="group relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#1c1b18] p-6 text-white transition-shadow duration-200 hover:shadow-md"
+          className="group relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-[26px] bg-[#1c1b18] p-5 text-white transition-shadow duration-200 hover:shadow-md sm:min-h-[340px] sm:p-6"
         >
           <img
             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"

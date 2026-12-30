@@ -264,7 +264,7 @@ export function PostPropertyForm() {
                     key={role}
                     type="button"
                     onClick={() => setListedBy(role)}
-                    className={`min-h-[44px] rounded-2xl border text-sm font-semibold transition ${
+                    className={`min-h-[44px] rounded-2xl border px-2 text-xs font-semibold transition sm:text-sm ${
                       listedBy === role
                         ? "border-[#141610] bg-[#181a14] text-white"
                         : "border-stone-200 bg-[#faf9f5] text-stone-700 hover:border-stone-400"
@@ -290,7 +290,7 @@ export function PostPropertyForm() {
                     key={item.id}
                     type="button"
                     onClick={() => setIntent(item.id as "buy" | "rent" | "plots")}
-                    className={`min-h-[44px] rounded-2xl border text-sm font-semibold transition ${
+                    className={`min-h-[44px] rounded-2xl border px-2 text-xs font-semibold transition sm:text-sm ${
                       intent === item.id
                         ? "border-[#141610] bg-[#d9f25c] text-[#141610]"
                         : "border-stone-200 bg-[#faf9f5] text-stone-700 hover:border-stone-400"
@@ -389,7 +389,7 @@ export function PostPropertyForm() {
               <label htmlFor="area" className="block text-xs font-semibold text-stone-700">
                 Plot / Built-up Area *
               </label>
-              <div className="mt-1 flex gap-2">
+              <div className="mt-1 flex flex-col gap-2 sm:flex-row">
                 <input
                   id="area"
                   type="number"
@@ -399,7 +399,7 @@ export function PostPropertyForm() {
                   className="min-h-[44px] flex-1 rounded-xl border border-stone-300 bg-[#faf9f5] px-3 text-sm"
                 />
                 <SearchableSelect
-                  className="w-36"
+                  className="w-full sm:w-36"
                   ariaLabel="Area unit"
                   searchable={false}
                   value={areaUnit}
@@ -574,7 +574,7 @@ export function PostPropertyForm() {
               </label>
 
               {photos.length > 0 && (
-                <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-5">
                   {photos.map((item, idx) => (
                     <div
                       key={item.previewUrl}

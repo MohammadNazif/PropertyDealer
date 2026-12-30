@@ -20,12 +20,12 @@ export function SiteHeader() {
   return (
     <header className="pointer-events-none sticky top-0 z-40">
       <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-        <div className="pointer-events-auto flex h-14 items-center justify-between rounded-full border border-stone-200/90 bg-white/95 px-4 shadow-sm backdrop-blur-md sm:px-6">
+        <div className="pointer-events-auto flex h-14 items-center justify-between gap-2 rounded-full border border-stone-200/90 bg-white/95 px-3 shadow-sm backdrop-blur-md sm:px-6">
           {/* Left: Brand + Single-Row Nav Links */}
-          <div className="flex items-center gap-7">
+          <div className="flex min-w-0 items-center gap-5 lg:gap-7">
             <Link
               href="/"
-              className="flex items-center gap-2 text-base font-extrabold tracking-tight text-[#141610]"
+              className="flex shrink-0 items-center gap-2 text-sm font-extrabold tracking-tight text-[#141610] sm:text-base"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#d9f25c]">
                 <svg
@@ -66,7 +66,7 @@ export function SiteHeader() {
           </div>
 
           {/* Right: Call Us + Free List Property CTA */}
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href={`tel:${SITE_CONFIG.phoneDisplay.replace(/\s+/g, "")}`}
               className="hidden text-xs text-stone-500 transition hover:text-[#141610] xl:inline-block"
@@ -78,13 +78,13 @@ export function SiteHeader() {
             </a>
             <Link
               href="/post-property/"
-              className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#d9f25c] px-4 py-2 text-xs font-bold text-[#141610] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#cde944] hover:shadow-sm active:translate-y-0 sm:px-5"
+              className="group inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#d9f25c] px-3 py-1.5 text-[11px] font-bold text-[#141610] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#cde944] hover:shadow-sm active:translate-y-0 sm:min-h-[38px] sm:gap-1.5 sm:px-5 sm:py-2 sm:text-xs"
             >
               <span>List Property</span>
-              <span className="rounded-full bg-[#181a14] px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#d9f25c]">
+              <span className="rounded-full bg-[#181a14] px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#d9f25c] sm:text-[10px]">
                 Free
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-12" />
+              <ArrowUpRight className="hidden h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:rotate-12 sm:block" />
             </Link>
           </div>
         </div>

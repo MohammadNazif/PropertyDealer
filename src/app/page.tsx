@@ -67,18 +67,18 @@ export default async function HomePage() {
               alt="Modern residential property in Bareilly, Uttar Pradesh"
               fetchPriority="high"
               decoding="sync"
-              className="h-[320px] w-full object-cover sm:h-[420px] lg:h-[520px]"
+              className="h-[240px] w-full object-cover sm:h-[360px] lg:h-[520px]"
             />
           </div>
 
           {/* Right: Warm Cream Editorial Card */}
-          <div className="flex flex-col justify-between rounded-3xl border border-stone-200/80 bg-[#f2f1ea] p-7 sm:p-10 lg:p-12">
+          <div className="flex flex-col justify-between rounded-3xl border border-stone-200/80 bg-[#f2f1ea] p-6 sm:p-10 lg:p-12">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-stone-700">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#141610]" />
                 Bareilly, Uttar Pradesh
               </span>
-              <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-[#141610] sm:text-5xl lg:text-[54px]">
+              <h1 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-[#141610] sm:mt-5 sm:text-5xl lg:text-[54px]">
                 A new standard of Bareilly real estate
               </h1>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-600 sm:text-base">
@@ -290,7 +290,7 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {PRIORITY_LOCALITIES.slice(0, 5).map((loc, idx) => (
               <Link
                 key={loc.slug}

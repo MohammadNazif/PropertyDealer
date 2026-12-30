@@ -256,7 +256,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {sub.review_status === "pending_verification" && (
-                  <div className="flex shrink-0 gap-2">
+                  <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:shrink-0">
                     <Button
                       type="button"
                       variant="primary"
