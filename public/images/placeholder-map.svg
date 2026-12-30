@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#e2e8f0" />
+  <path d="M0 120 L800 180 M0 300 L800 240 M200 0 L260 450 M550 0 L490 450" stroke="#cbd5e1" stroke-width="14" fill="none" />
+  <path d="M0 210 L800 210 M400 0 L400 450" stroke="#94a3b8" stroke-width="6" stroke-dasharray="10 8" fill="none" />
+  <circle cx="400" cy="210" r="22" fill="#0f766e" />
+  <circle cx="400" cy="210" r="9" fill="#ffffff" />
+  <text x="400" y="265" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">
+    Bareilly, Uttar Pradesh — Map Preview
+  </text>
+</svg>

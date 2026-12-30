@@ -1,0 +1,16 @@
+{
+  "watch": [
+    "next.config.ts",
+    ".env.local",
+    "src/data/",
+    "supabase/"
+  ],
+  "ext": "ts,tsx,js,json,sql",
+  "ignore": [
+    ".next/",
+    "node_modules/",
+    "docs/",
+    "Frames/"
+  ],
+  "exec": "npx next dev"
+}

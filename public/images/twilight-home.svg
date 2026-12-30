@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="45%" stop-color="#b45309" />
+      <stop offset="80%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#fdba74" />
+    </linearGradient>
+    <linearGradient id="glowWindow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="url(#twilightSky)" />
+
+  <!-- Rolling Horizon Hills -->
+  <path d="M0 470 Q320 400 640 455 T1200 430 L1200 680 L0 680 Z" fill="#1e293b" opacity="0.65" />
+  <path d="M0 520 Q400 470 850 515 T1200 495 L1200 680 L0 680 Z" fill="#0f172a" opacity="0.88" />
+
+  <!-- Gabled Modern House -->
+  <polygon points="410,330 600,190 790,330 790,545 410,545" fill="#1e293b" />
+  <polygon points="400,335 600,180 800,335 785,348 600,202 415,348" fill="#f8fafc" />
+
+  <!-- Warm Glowing Glass Facade -->
+  <polygon points="445,340 600,225 755,340" fill="url(#glowWindow)" opacity="0.92" />
+  <rect x="445" y="348" width="310" height="190" fill="url(#glowWindow)" opacity="0.9" />
+  <rect x="595" y="225" width="10" height="315" fill="#0f172a" />
+  <rect x="445" y="345" width="310" height="10" fill="#0f172a" />
+  <rect x="515" y="348" width="8" height="190" fill="#0f172a" />
+  <rect x="675" y="348" width="8" height="190" fill="#0f172a" />
+
+  <!-- Deck -->
+  <rect x="370" y="538" width="460" height="18" rx="3" fill="#334155" />
+</svg>
