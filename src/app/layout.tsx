@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   },
   description:
     "Explore verified flats, independent houses, and plots in Bareilly, UP. Compare Civil Lines, Rajendra Nagar, Pilibhit Bypass & Dohra Road prices, BDA schemes, and circle rates.",
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
